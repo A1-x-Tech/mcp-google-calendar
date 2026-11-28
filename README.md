@@ -235,7 +235,7 @@ Start the server with no credentials and ask the assistant to connect. The serve
 | `setup_instructions` | Optional: the checklist for using your own Google Cloud OAuth client instead |
 | `set_client` | Optional: reads your own OAuth client JSON — **by file path, so the secret never goes through the chat** |
 
-Google may show a **"Google hasn't verified this app"** screen while the app's verification is in progress: choose **Advanced → Go to A1 MCP**. The built-in client only identifies the app to Google — the tokens are issued to and stored on your machine, and A1 never receives them.
+Google has verified the A1 MCP app, so sign-in goes straight to the consent screen with no unverified-app warning. The built-in client only identifies the app to Google — the tokens are issued to and stored on your machine, and A1 never receives them.
 
 The built-in client and its Google API quota are shared by everyone who uses it. Bring your own client (`setup_instructions`, then `set_client`) to get a quota of your own, or when a Google Workspace admin blocks third-party apps; it then takes priority over the built-in one.
 
