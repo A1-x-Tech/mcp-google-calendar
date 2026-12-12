@@ -11,7 +11,7 @@ Use this catalog to choose a ready-made capability. Full parameter schemas and A
 - [Save the OAuth client](./set-client.md) — Stores the OAuth client from the downloaded Google Cloud Console JSON, by file path. **Impact:** changes data.
 - [Start the Google login](./start-login.md) — Begins the in-chat login and returns the browser consent link. **Impact:** changes data.
 - [Finish the Google login](./finish-login.md) — Saves the tokens and verifies the login against the Calendar API. **Impact:** changes data.
-- [Disconnect from Google](./logout.md) — Revokes the stored login at Google and deletes the local credentials. **Impact:** destructive operation.
+- [Disconnect from Google](./logout.md) — Deletes the locally stored login; the app's access at Google stays in place, and environment credentials are left untouched. **Impact:** destructive operation.
 
 ## Calendars
 

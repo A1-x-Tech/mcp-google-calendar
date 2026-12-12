@@ -229,7 +229,7 @@ Start the server with no credentials and ask the assistant to connect. The serve
 | `start_login` | Returns the Google authorization link and waits for the browser |
 | `finish_login` | Confirms the login and reports which account was connected |
 | `auth_status` | Whether a login exists, where it came from and when it expires — never the token itself |
-| `logout` | Revokes the token at Google and deletes the local file |
+| `logout` | Deletes the local file; the app's access at Google stays |
 | `setup_instructions` | Optional: the checklist for using your own Google Cloud OAuth client instead |
 | `set_client` | Optional: reads your own OAuth client JSON — **by file path, so the secret never goes through the chat** |
 

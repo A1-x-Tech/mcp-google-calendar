@@ -27,8 +27,8 @@ mid-session works immediately, without restarting the AI client.
 | `setup_instructions` | The one-time checklist: Cloud project, enable the Calendar API, publish the consent screen (Testing-mode refresh tokens die after 7 days), create a Desktop-app client, download its JSON, `set_client`. Shortens when a client is already configured. |
 | `set_client` | Saves the OAuth client from the downloaded `client_secret_*.json` by file PATH into the fleet-shared `~/.config/mcp-google-auth/client.json` (0600). The secret never passes through the chat. |
 | `start_login` | Returns `authorizeUrl` for the user to open in a browser on this machine; a one-shot listener on `127.0.0.1` catches the redirect and exchanges the code locally. Attempt lives 10 minutes. Deliberately **not** read-only. `GOOGLE_CALENDAR_OAUTH_PORT` pins the port (SSH `-L`). |
-| `finish_login` | Saves tokens to `~/.config/mcp-google-calendar/credentials.json` (0600, atomic), verifies via the primary calendarList entry (account email), reports `grantedScopes`/`missingScopes`; an account change revokes the old token and returns `previousAccountEmail`. |
-| `logout` | Revokes the stored token at Google and deletes the local credentials file; env tokens are untouched (`envTokenStillSet`). |
+| `finish_login` | Saves tokens to `~/.config/mcp-google-calendar/credentials.json` (0600, atomic), verifies via the primary calendarList entry (account email), reports `grantedScopes`/`missingScopes`; an account change replaces the old login locally without revoking it at Google and returns `previousAccountEmail`. |
+| `logout` | Deletes the local credentials file without revoking the app's access at Google; env tokens are untouched (`envTokenStillSet`). |
 
 ## Calendars
 
