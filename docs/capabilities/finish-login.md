@@ -24,7 +24,7 @@ Compact JSON: `connected`, `accountEmail`, `grantedScopes`, `missingScopes` + `s
 
 ## What changes
 
-Writes the credentials file (atomic, 0600). Logging in under a different Google account replaces the previous login and revokes its refresh token at Google (best-effort). Calendar data itself is only read (the identity check), never modified.
+Writes the credentials file (atomic, 0600). Logging in under a different Google account replaces the previous login locally (`previousAccountEmail` in the response); the previous account's access at Google is not revoked. Calendar data itself is only read (the identity check), never modified.
 
 ## Example request
 

@@ -1,6 +1,6 @@
 # Google Calendar: Disconnect from Google — MCP tool
 
-**Google Calendar MCP tool:** Revokes the stored login at Google and deletes the local credentials file.
+**Google Calendar MCP tool:** Deletes the locally stored login; the app's access at Google stays in place, and environment credentials are left untouched.
 
 Technical name: `logout`
 
@@ -8,11 +8,11 @@ Technical name: `logout`
 
 > I want to disconnect this server from my Google account.
 
-Revokes the stored token at Google (`oauth2.googleapis.com/revoke`) and deletes `~/.config/mcp-google-calendar/credentials.json`. After this, data tools fail with the "not connected" message until a new login or env credentials are provided.
+Deletes `~/.config/mcp-google-calendar/credentials.json`, so the server stops acting as that account. Nothing is revoked at Google: Google revokes access for the whole OAuth app at once, which would also disconnect every other server signed in with the same Google account through it. After this, data tools fail with the "not connected" message until a new login or env credentials are provided.
 
 ## When to use it
 
-Before handing the machine to someone else, to switch accounts cleanly (although `start_login` under the new account also replaces the old login), or when the user asks to disconnect.
+Before handing the machine to someone else, to switch accounts cleanly (although `start_login` under the new account also replaces the old login), or when the user asks to disconnect. If a token may have leaked, `logout` is not enough: remove the app's access at https://myaccount.google.com/permissions, then log in again.
 
 ## What to provide
 
@@ -20,11 +20,11 @@ Nothing — the tool takes no parameters.
 
 ## What it returns
 
-Compact JSON: `removed`, `revoked`, `envTokenStillSet` and a `note`. When revoking at Google fails, the note points to https://myaccount.google.com/permissions for manual revocation.
+Compact JSON: `removed`, `envTokenStillSet` and a `note` on removing the app's access at Google.
 
 ## What changes
 
-Deletes the stored login permanently — there is no undo; reconnecting needs a fresh browser consent. Tokens supplied via `GOOGLE_CALENDAR_*` environment variables are NOT touched (`envTokenStillSet: true` warns when they still keep the server connected). Calendar data is not modified.
+Deletes the stored login permanently — there is no undo; reconnecting needs a fresh browser consent. Tokens supplied via `GOOGLE_CALENDAR_*` environment variables are NOT touched (`envTokenStillSet: true` warns when they still keep the server connected). Calendar data is not modified. Nothing is revoked at Google; to remove the app's access too, use https://myaccount.google.com/permissions, which signs out every server that uses the same OAuth app with this account.
 
 ## Example request
 
@@ -32,7 +32,7 @@ Deletes the stored login permanently — there is no undo; reconnecting needs a 
 
 ## Errors and limitations
 
-Only the stored in-chat login is removed — environment credentials must be removed from the MCP client config manually, followed by a restart. Revocation at Google is best-effort: a network failure still deletes the local file.
+Only the stored in-chat login is removed — environment credentials must be removed from the MCP client config manually, followed by a restart. The app's access at Google is not revoked by this tool.
 
 ## Related MCP tools
 
